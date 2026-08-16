@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Minimal Kdenlive 26.04-style project for beatsync tests.
+     Two audio producers, one used once, one used twice.
+     Doc version 1.1 so it exercises the kdenlive:sequenceproperties.guides
+     path (active timeline UUID must match a tractor id). -->
+<mlt LC_NUMERIC="C" producer="main_bin" version="7.23.0">
+ <profile frame_rate_num="25" frame_rate_den="1" width="1920" height="1080"
+          progressive="1" colorspace="709" sample_aspect_num="1" sample_aspect_den="1"
+          display_aspect_num="16" display_aspect_den="9" description="HD 1080p 25 fps"/>
+
+ <!-- Sequence UUID we'll match in main_bin.activetimeline -->
+ <!-- Audio producer 1 (track1) and audio producer 2 (track2), each used by 1 or 2 clips -->
+ <producer id="producer_a">
+  <property name="length">1250</property>
+  <property name="eof">pause</property>
+  <property name="resource">test_audio/song.mp3</property>
+  <property name="mlt_service">avformat</property>
+  <property name="kdenlive:id">1</property>
+  <property name="kdenlive:producer_type">2</property>
+  <property name="audio_index">0</property>
+  <property name="video_index">-1</property>
+  <property name="kdenlive:proxy">-</property>
+ </producer>
+
+ <producer id="producer_b">
+  <property name="length">600</property>
+  <property name="eof">pause</property>
+  <property name="resource">test_audio/voiceover.wav</property>
+  <property name="mlt_service">avformat</property>
+  <property name="kdenlive:id">2</property>
+  <property name="kdenlive:producer_type">2</property>
+  <property name="audio_index">0</property>
+  <property name="video_index">-1</property>
+  <property name="kdenlive:proxy">-</property>
+ </producer>
+
+ <producer id="producer_c">
+  <property name="length">1250</property>
+  <property name="eof">pause</property>
+  <property name="resource">test_audio/song.mp3</property>
+  <property name="mlt_service">avformat</property>
+  <property name="kdenlive:id">3</property>
+  <property name="kdenlive:producer_type">2</property>
+  <property name="audio_index">0</property>
+  <property name="video_index">-1</property>
+  <property name="kdenlive:proxy">-</property>
+ </producer>
+
+ <!-- black background -->
+ <producer id="black_track">
+  <property name="length">2147483647</property>
+  <property name="eof">continue</property>
+  <property name="resource">black</property>
+  <property name="mlt_service">color</property>
+  <property name="set.test_audio">0</property>
+ </producer>
+
+ <!-- Audio track A: playlist with one clip (song.mp3) -->
+ <playlist id="playlist0">
+  <property name="kdenlive:audio_track">1</property>
+  <entry producer="producer_a" in="00:00:00.000" out="00:00:04.000">
+   <property name="kdenlive:id">1</property>
+  </entry>
+ </playlist>
+ <playlist id="playlist1">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor0">
+  <property name="kdenlive:audio_track">1</property>
+  <track hide="video" producer="playlist0"/>
+  <track hide="video" producer="playlist1"/>
+ </tractor>
+
+ <!-- Audio track B: playlist with two clips of song.mp3 (different in/out + offset) -->
+ <playlist id="playlist2">
+  <property name="kdenlive:audio_track">1</property>
+  <entry producer="producer_b" in="00:00:01.000" out="00:00:02.000">
+   <property name="kdenlive:id">2</property>
+  </entry>
+ </playlist>
+ <playlist id="playlist3">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor1">
+  <property name="kdenlive:audio_track">1</property>
+  <track hide="video" producer="playlist2"/>
+  <track hide="video" producer="playlist3"/>
+ </tractor>
+
+ <!-- Audio track C: second use of song.mp3 (different start) -->
+ <playlist id="playlist4">
+  <property name="kdenlive:audio_track">1</property>
+  <blank length="00:00:02.000"/>
+  <entry producer="producer_c" in="00:00:00.500" out="00:00:02.000">
+   <property name="kdenlive:id">3</property>
+  </entry>
+ </playlist>
+ <playlist id="playlist5">
+  <property name="kdenlive:audio_track">1</property>
+ </playlist>
+ <tractor id="tractor2">
+  <property name="kdenlive:audio_track">1</property>
+  <track hide="video" producer="playlist4"/>
+  <track hide="video" producer="playlist5"/>
+ </tractor>
+
+ <!-- main_bin with doc v1.1 properties and active timeline UUID -->
+ <playlist id="main_bin">
+  <property name="kdenlive:docproperties.documentid">1700000000000</property>
+  <property name="kdenlive:docproperties.uuid">{aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa}</property>
+  <property name="kdenlive:docproperties.version">1.1</property>
+  <property name="kdenlive:docproperties.profile">atsc_1080p_25</property>
+  <property name="kdenlive:docproperties.activetimeline">{bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb}</property>
+  <property name="xml_retain">1</property>
+ </playlist>
+
+ <!-- Sequence tractor (id matches activetimeline). Initially has empty guides. -->
+ <tractor id="{bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb}" in="00:00:00.000" out="00:00:05.000">
+  <property name="kdenlive:uuid">{bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb}</property>
+  <property name="kdenlive:clipname">Sequence 1</property>
+  <property name="kdenlive:sequenceproperties.hasAudio">1</property>
+  <property name="kdenlive:sequenceproperties.hasVideo">1</property>
+  <property name="kdenlive:sequenceproperties.activeTrack">2</property>
+  <property name="kdenlive:sequenceproperties.tracksCount">3</property>
+  <property name="kdenlive:sequenceproperties.documentuuid">{aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa}</property>
+  <property name="kdenlive:duration">00:00:05.000</property>
+  <property name="kdenlive:sequenceproperties.audioTarget">1</property>
+  <property name="kdenlive:sequenceproperties.tracks">3</property>
+  <property name="kdenlive:sequenceproperties.verticalzoom">1</property>
+  <property name="kdenlive:sequenceproperties.videoTarget">2</property>
+  <property name="kdenlive:sequenceproperties.zonein">0</property>
+  <property name="kdenlive:sequenceproperties.zoneout">75</property>
+  <property name="kdenlive:sequenceproperties.zoom">8</property>
+  <property name="kdenlive:sequenceproperties.guides">[
+]
+</property>
+  <property name="kdenlive:sequenceproperties.position">0</property>
+  <track producer="black_track"/>
+  <track producer="tractor0"/>
+  <track producer="tractor1"/>
+  <track producer="tractor2"/>
+ </tractor>
+</mlt>
